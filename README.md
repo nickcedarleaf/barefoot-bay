@@ -32,4 +32,11 @@ Save data is local to the browser and origin. Import a portable save to move bet
 - Direct guest conversations, stable scenery per lot, and gentler daylight.
 - Dedicated outdoor furniture picker, 3m placement spots, rotation, removal, and guest seating. Prior buildings and saves are retained.
 
-Current version: 2.2.
+## Version 2.3
+- Food carts, ice cream carts, food trucks, cafés and beach grill restaurants, with new income and guest preferences.
+- Eleven new pool designs, including multi-lot infinity pools, grottos, waterfalls, spa pools, lazy rivers and splash parks. Every new design is stage-gated and shown with its own photographic catalog preview.
+- Click a lot in Explore for contextual tools; retain selected lots when changing construction mode. Clearing and construction happen together, with a combined quote.
+- Move existing facilities and furniture without repurchase; pay only for clearing when necessary. Large facilities occupy a validated rectangular footprint and compatible saves retain the original format.
+- All build, move, clear and demolition operations support undo and browser autosave.
+
+Current version: 2.3.
