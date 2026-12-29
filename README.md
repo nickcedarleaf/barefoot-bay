@@ -75,4 +75,8 @@ Save data is local to the browser and origin. Import a portable save to move bet
 - Adaptive overview rendering reduces FPS, resolution, texture detail and ocean effects at distant zoom, retaining detailed beach views in Balanced and High modes. Battery saver continues using a simpler water shader.
 - Save schema and key are unchanged; new plant IDs are understood by 2.5.2 and newer.
 
-Current version: 2.5.2.
+## Version 2.5.3
+- Existing walkways in Explore now have a nested Edit popup. Rotate 90° immediately, select a different material at the usual path price, or change the shape free of charge. Automatic connections can be restored.
+- The selected tile stays selected and the menu returns to the Edit level after a change. Back navigation and the bottom action bar mirror the same options. Every edit is undoable and autosaved; path copying is unchanged.
+
+Current version: 2.5.3.
