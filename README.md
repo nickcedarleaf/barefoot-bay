@@ -39,4 +39,8 @@ Save data is local to the browser and origin. Import a portable save to move bet
 - Move existing facilities and furniture without repurchase; pay only for clearing when necessary. Large facilities occupy a validated rectangular footprint and compatible saves retain the original format.
 - All build, move, clear and demolition operations support undo and browser autosave.
 
-Current version: 2.3.
+## Version 2.3.1
+- Explore now shows the development grid by default, with a Grid toggle. Lot actions appear as a popover and also in the bottom action bar.
+- Touch taps tolerate minor movement without triggering orbit, and guest interactions occur in Guests mode only.
+
+Current version: 2.3.1.
