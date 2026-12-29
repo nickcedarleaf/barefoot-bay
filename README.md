@@ -20,4 +20,10 @@ Open index.html in a WebGL-capable browser, or serve the repository locally with
 
 Save data is local to the browser and origin. Import a portable save to move between devices, browser profiles, and the old standalone Hammockopia prototype. The original save format and storage identifiers are kept for compatibility.
 
-Current version: 2.0.
+## Version 2.1
+- Desktop toolbar, bottom controls and readable text are enlarged; mobile remains compact.
+- Space-click (or Multi toggle) selects lots for batch construction, clearing, or demolition. Total cost is validated before applying. Undo reverts the entire last development.
+- Path designer provides automatic routes and six rotatable manual shapes; saved pieces retain rotation. Rotate existing same-material pieces at no cost.
+- Graphics settings offer capped rendering, lower resolution and idle frame rates. Hidden tabs stop drawing.
+
+Current version: 2.1.
