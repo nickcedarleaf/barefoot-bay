@@ -1,2 +1,23 @@
-# barefoot-bay
-Barefoot Bay create your own Island Destination Resort
+# Barefoot Bay
+
+Create your own island destination resort. A mobile-first, original 3D browser simulation from Cedarleaf.
+
+## Play
+
+GitHub Pages serves the root of the main branch at https://nickcedarleaf.github.io/barefoot-bay/ once Pages is enabled.
+
+## Features
+
+- 50-acre tropical island with a 2.6-acre development property and $10,000 starting funds.
+- 3D orbit, pan, zoom, beach and island views.
+- Hammock rentals, cabanas, pools, landscape catalog, and connected walkways.
+- Guests arrive at reception, use facilities, and give personal and daily survey feedback.
+- Local browser autosave, manual slots, and portable save files/codes.
+
+## Development
+
+Open index.html in a WebGL-capable browser, or serve the repository locally with a static server. No build process, application server, or database is required. The game code is in game.js; catalog photos are stored under assets. Changes pushed to main are deployed automatically when GitHub Pages is set to deploy from main / (root).
+
+Save data is local to the browser and origin. Import a portable save to move between devices, browser profiles, and the old standalone Hammockopia prototype. The original save format and storage identifiers are kept for compatibility.
+
+Current version: 2.0.
