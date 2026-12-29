@@ -58,4 +58,10 @@ Save data is local to the browser and origin. Import a portable save to move bet
 - Legacy path/facility overlap is accepted without deleting existing development; new facility placement onto a path is prevented.
 - Older autosave recovery can repair invalid optional survey/note metadata and uncleared footprint flags without removing buildings or money.
 
-Current version: 2.4.1.
+## Version 2.5.0
+- Persistent top-right Next Day button closes the day without a survey pop-up; surveys and finances remain accessible.
+- Copy existing facilities or furniture with orientation preserved. Upgrade compatible facilities in place, crediting the original purchase price and quoting extra clearing. Earned stages stay unlocked, even after Undo.
+- Photographic WebP material atlas, varied palm fronds, curved thatched roofs, smoother guest shading, water caustics and local night lamp illumination. Texture detail fades at long distances; the existing frame-rate and resolution limits remain in place. Beach view hides the grid in Explore.
+- Retains the 2.4.1 autosave key and save schema; run `node tests/save-regression.cjs` for the developed-save migration, construction, daily settlement, reload and conflict regression.
+
+Current version: 2.5.0.
