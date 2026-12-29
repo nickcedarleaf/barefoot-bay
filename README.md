@@ -79,4 +79,7 @@ Save data is local to the browser and origin. Import a portable save to move bet
 - Existing walkways in Explore now have a nested Edit popup. Rotate 90° immediately, select a different material at the usual path price, or change the shape free of charge. Automatic connections can be restored.
 - The selected tile stays selected and the menu returns to the Edit level after a change. Back navigation and the bottom action bar mirror the same options. Every edit is undoable and autosaved; path copying is unchanged.
 
-Current version: 2.5.3.
+## Version 2.5.4
+- Remove a walkway from its Explore popup at no cost. The path, rotation, shape and attached lighting are removed, the lot remains cleared, and the popup immediately switches to the empty lot's build and landscape commands. Undo restores the previous walkway and lights.
+
+Current version: 2.5.4.

@@ -658,12 +658,17 @@ function editPathHere(t,{material=t.surface,shape=t.pathShape||null,rotation=t.p
  saveUndo();funds-=cost;Object.assign(t,{surface:material,pathShape:shape,pathRotation:rotation,cleared:true});
  wakeRender();rebuild();checkResortGoal();save(true);toast(label+(cost?' · −'+dollars(cost):' · No cost'));changePathMenu('edit');return true
 }
+function removeWalkwayHere(t){
+ if(mode!=='explore'||exploreChoice?.tile!==t.id||exploreChoice.source?.type!=='path'||!isPath(t)||t.riverShape||!pathable(t))return false;
+ saveUndo();Object.assign(t,{surface:null,pathShape:null,pathRotation:0,pathLight:false,cleared:true});exploreChoice.source=null;exploreChoice.page='main';lotActionActive=false;
+ wakeRender();rebuild();checkResortGoal();save(true);toast('Walkway removed · Lot ready to build');renderLotMenu();refreshActions();return true
+}
 function pathMenuCommands(t,source){
  let page=pathMenuPage(),current=copyPathShape(t),inline={inline:true},back=['‹','Back',()=>changePathMenu(page==='edit'?'main':'edit'),{inline:true,back:true}];
  if(page==='edit')return [['↻','Rotate 90°',()=>editPathHere(t,{shape:current.shape,rotation:current.rotation+1,label:'Path rotated'}),{...inline,detail:'Free'}],['▨','Change texture',()=>changePathMenu('texture'),inline],['▰','Change piece',()=>changePathMenu('piece'),inline],back];
  if(page==='texture')return [...items.walkway.map(d=>{let same=d.id===t.surface;return [d.icon,d.name,()=>editPathHere(t,{material:d.id,label:d.name}),{...inline,detail:same?'Current':dollars(d.cost),current:same,disabled:same||funds<d.cost,swatch:PATH_COLORS[d.id][1]}]}),back];
  if(page==='piece')return [...PATH_SHAPES.map(d=>{let same=t.pathShape===d.id;return ['▰',d.name,()=>editPathHere(t,{shape:d.id,rotation:current.rotation,label:d.name+' placed'}),{...inline,detail:same?'Current':'Free',current:same,disabled:same,preview:d.id,rotation:current.rotation}]}),['⌖','Auto connect',()=>editPathHere(t,{shape:null,rotation:0,label:'Automatic path connections'}),{...inline,detail:t.pathShape?'Free':'Current',current:!t.pathShape,disabled:!t.pathShape}],back];
- return [['⧉','Copy',()=>startCopy(source)],['▰','Edit',()=>changePathMenu('edit'),inline],['⌁','Landscape',()=>openCatalog('landscape')]]
+ return [['⧉','Copy',()=>startCopy(source)],['▰','Edit',()=>changePathMenu('edit'),inline],['⌁','Landscape',()=>openCatalog('landscape')],['×','Remove',()=>removeWalkwayHere(t),{...inline,detail:'Free · keep lot cleared'}]]
 }
 function lotCommands(t,source){let owner=facilityAnchor(t);if(source?.type==='path')return pathMenuCommands(t,source);if(t.riverShape)return [['≈','River',()=>startRiver()],['▰','Bridge',()=>startRiver('bridge')],['×','Remove',()=>startRiver('remove')]];return source?[['↔','Move',()=>startMove(source)],['↻','Rotate',()=>startRotate(source)],['⧉','Copy',()=>startCopy(source)],...(owner&&upgradeChoices(owner).length?[['↑','Upgrade',()=>upgradeDialog(owner)]]:[]),...(owner?[['×','Demolish',()=>{setMode('demolish');toggleLot(owner);selectionMesh();refreshActions()}]]:source.type==='furniture'?[['×','Remove',()=>{setMode('furniture');action='remove';furnitureSelected.add(source.key);selectionMesh();refreshActions()}]]:[])]:[['✦','Clear',()=>setMode('clear')],['⌂','Build',()=>openCatalog('build')],['⌁','Landscape',()=>openCatalog('landscape')],['▰','Paths',()=>{setMode('walkway');selectPathLot(t)}]]}
 function performLotCommand(v){if(v[3]?.disabled)return;if(v[3]?.inline){lotActionActive=false;v[2]()}else runLotAction(v[2])}
