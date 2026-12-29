@@ -52,4 +52,10 @@ Save data is local to the browser and origin. Import a portable save to move bet
 - Daily finances with automatically scaled staffing, water, power, maintenance, food supplies and projected net income. Development costs remain discounted; toggle standard costs in Resort → Finances.
 - Existing browser saves remain compatible. New rotation, river, lights and finance fields persist in autosave and portable saves.
 
-Current version: 2.4.0.
+## Version 2.4.1
+- Save migration now uses a separate autosave key, retaining the previous-version autosave. Failed loading never writes a new empty save over the old one.
+- Five automatic recovery copies, raw unreadable-save export and conflict protection for two tabs. Open Save → Recovery copies to review and restore.
+- Legacy path/facility overlap is accepted without deleting existing development; new facility placement onto a path is prevented.
+- Older autosave recovery can repair invalid optional survey/note metadata and uncleared footprint flags without removing buildings or money.
+
+Current version: 2.4.1.
