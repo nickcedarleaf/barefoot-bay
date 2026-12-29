@@ -64,4 +64,9 @@ Save data is local to the browser and origin. Import a portable save to move bet
 - Photographic WebP material atlas, varied palm fronds, curved thatched roofs, smoother guest shading, water caustics and local night lamp illumination. Texture detail fades at long distances; the existing frame-rate and resolution limits remain in place. Beach view hides the grid in Explore.
 - Retains the 2.4.1 autosave key and save schema; run `node tests/save-regression.cjs` for the developed-save migration, construction, daily settlement, reload and conflict regression.
 
-Current version: 2.5.0.
+## Version 2.5.1
+- Fixed Explore return beside the action controls (or press E). Successful ordinary construction, clearing, furniture, relocation, upgrade and demolition return to the lot inspection mode.
+- Lot-menu copy, path and river actions also return to Explore on completion; deliberately opened route and copy tools can continue until Explore is pressed.
+- Same save key and schema as 2.5.0.
+
+Current version: 2.5.1.

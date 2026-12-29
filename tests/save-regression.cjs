@@ -37,8 +37,14 @@ assert.equal(run(`(()=>{let t=tiles.find(t=>t.building==='hammock');startCopy({t
 assert.equal(run(`(()=>{let f=furnishings[0];startCopy({type:'furniture',key:slotKey(f.tile,f.slot)});let t=tiles.find(t=>copyQuote(t,...tileCenter(t)).ok),q=copyQuote(t,...tileCenter(t)),before=furnishings.length;return placeCopy(t,...tileCenter(t))&&furnishings.length===before+1&&furnishings.at(-1).rotation===f.rotation})()`),true);
 assert.equal(run(`(()=>{saveUndo();resortStage=5;undo();return resortStage===5})()`),true);
 assert.equal(run(`(()=>{setMode('explore');let d=day,c=funds,n=operatingCosts().net;$('nextDayQuick').onclick();return day===d+1&&funds===Math.max(0,c+n)&&!$('modal').classList.contains('open')&&financeHistory.at(-1).day===d})()`),true);
+// Tile menu actions return home; deliberate repeated tools remain active and can be cancelled with Explore.
+assert.equal(run(`(()=>{let t=tiles.find(t=>t.land&&!t.cleared&&!facilityAnchor(t));setMode('explore');toggleLot(t);runLotAction(()=>setMode('clear'));apply();return t.cleared&&mode==='explore'&&$('exploreNow').hidden&&!selected})()`),true);
+assert.equal(run(`(()=>{let t=tiles.find(t=>t.building==='hammock');runLotAction(()=>startCopy({type:'facility',tile:t.id}));let dst=tiles.find(n=>copyQuote(n,...tileCenter(n)).ok);return placeCopy(dst,...tileCenter(dst))&&mode==='explore'&&!copySource})()`),true);
+assert.equal(run(`(()=>{let t=tiles.find(t=>t.building==='hammock');startCopy({type:'facility',tile:t.id});let dst=tiles.find(n=>copyQuote(n,...tileCenter(n)).ok);placeCopy(dst,...tileCenter(dst));let stillCopy=mode==='copy'&&!$('exploreNow').hidden,c=funds,camDist=cam.dist;$('exploreNow').onclick();return stillCopy&&mode==='explore'&&!copySource&&funds===c&&cam.dist===camDist})()`),true);
+assert.equal(run(`(()=>{let t=tiles.find(t=>placementCheck(t,buildById.hammock).ok&&!t.cleared);setMode('build');action='hammock';toggleLot(t);apply();return t.building==='hammock'&&mode==='explore'})()`),true);
+assert.equal(run(`(()=>{setMode('move');let c=funds;$('exploreNow').onclick();return mode==='explore'&&!moveSource&&funds===c})()`),true);
 const after=plain(run('snapshot(true)'));assert.equal(run('saveBlocked'),false);assert(store.has('barefoot-bay-recovery-0'));
 game=boot(source,store);run=game.run;assert.equal(run('autoResumed'),true);assert.equal(run('saveBlocked'),false);
 assert.deepEqual(plain(run('snapshot(true)')),after,'reloaded developed resort');
 assert.equal(run(`(()=>{localStorage.setItem(SAVE_KEY,'{broken');return !save(true)&&saveBlocked&&localStorage.getItem(SAVE_KEY)==='{broken'})()`),true);
-console.log('PASS: 2.4.1 migration, copy, upgrade, permanent progression, next day, second reload, recovery and concurrent-save guard.');
+console.log('PASS: 2.4.1 migration, copy, upgrade, permanent progression, next day, Explore auto-return, repeat tool exit, second reload, recovery and concurrent-save guard.');
