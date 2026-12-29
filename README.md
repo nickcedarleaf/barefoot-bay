@@ -43,4 +43,13 @@ Save data is local to the browser and origin. Import a portable save to move bet
 - Explore now shows the development grid by default, with a Grid toggle. Lot actions appear as a popover and also in the bottom action bar.
 - Touch taps tolerate minor movement without triggering orbit, and guest interactions occur in Guests mode only.
 
-Current version: 2.3.1.
+## Version 2.4.0
+- Pools have moved into Build; modular lazy river designer offers straight, corner, end and perpendicular timber bridge pieces (Stage 5). Closed loops generate income.
+- Watersports rentals: paddleboards, kayaks, canoes, rowboats, underwater scooters and sailing dinghies. Beach-adjacent placement includes a simple launch.
+- Hanging nest retreats, swing bars and suspended cabana daybeds, with distinct photographic catalog cards.
+- Rotate existing facilities and furniture in 90-degree increments with footprint checks, preview, undo and autosave.
+- Night/day/automatic lighting previews under Explore; emissive pools, garden lanterns, bollards, tiki torches and walkway lighting. More natural surface textures and softer static shadows without realtime light/shadow passes.
+- Daily finances with automatically scaled staffing, water, power, maintenance, food supplies and projected net income. Development costs remain discounted; toggle standard costs in Resort → Finances.
+- Existing browser saves remain compatible. New rotation, river, lights and finance fields persist in autosave and portable saves.
+
+Current version: 2.4.0.
