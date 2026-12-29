@@ -26,4 +26,10 @@ Save data is local to the browser and origin. Import a portable save to move bet
 - Path designer provides automatic routes and six rotatable manual shapes; saved pieces retain rotation. Rotate existing same-material pieces at no cost.
 - Graphics settings offer capped rendering, lower resolution and idle frame rates. Hidden tabs stop drawing.
 
-Current version: 2.1.
+## Version 2.2
+- Five resort stages with measurable goals, catalog unlocks and a visible checklist.
+- Live guest count, latest survey satisfaction and projected daily revenue.
+- Direct guest conversations, stable scenery per lot, and gentler daylight.
+- Dedicated outdoor furniture picker, 3m placement spots, rotation, removal, and guest seating. Prior buildings and saves are retained.
+
+Current version: 2.2.
