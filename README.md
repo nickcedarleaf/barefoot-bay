@@ -69,4 +69,10 @@ Save data is local to the browser and origin. Import a portable save to move bet
 - Lot-menu copy, path and river actions also return to Explore on completion; deliberately opened route and copy tools can continue until Explore is pressed.
 - Same save key and schema as 2.5.0.
 
-Current version: 2.5.1.
+## Version 2.5.2
+- Copy sand, gravel, limestone and timber path tiles directly from Explore or the Copy tool. Explicit shapes and rotation are preserved; automatic paths are copied as their currently visible manual shape. Copying lights adds the normal light cost; existing lights are retained.
+- Landscape → Small plants provides six quarter-lot plants and planters, sharing the existing 3 × 3 m furniture grid. Copy, move, rotate, remove, multi-select and undo work with plants. A planted lot contributes to landscaping goals once, and newly planted uncleared sites include the normal clearing cost.
+- Adaptive overview rendering reduces FPS, resolution, texture detail and ocean effects at distant zoom, retaining detailed beach views in Balanced and High modes. Battery saver continues using a simpler water shader.
+- Save schema and key are unchanged; new plant IDs are understood by 2.5.2 and newer.
+
+Current version: 2.5.2.
