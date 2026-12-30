@@ -149,7 +149,7 @@ function stageGoals(stage=resortStage,r=resortMix(),daily=income()){let satisfac
  if(stage===1)return [goal('Install three hammock rentals',r.hammocks,3),goal('Provide a guest restroom',tiles.filter(t=>['toilet','bathroom','bathspa'].includes(t.building)).length,1),goal('Connect three walkway tiles to reception',receptionConnected(),3)];
  if(stage===2)return [goal('Build a beach cabana',cabana,1),goal('Open a food or drink outlet',r.bars+r.food,1),goal('Add three landscaped lots',landscape,3),goal('Reach projected daily income',daily,450,'$')];
  if(stage===3)return [goal('Build an overnight guest villa',r.villas,1),goal('Provide a pool or spa',r.pools,1),goal('Reach daily income',daily,1000,'$'),goal('Guest satisfaction in daily survey',satisfaction,70,'%')];
- if(stage===4)return [goal('Build two guest villas',r.villas,2),goal('Provide two pools',r.pools,2),goal('Create eight landscaped lots',landscape,8),goal('Reach daily income',daily,1800,'$'),goal('Guest satisfaction in daily survey',satisfaction,85,'%')];
+ if(stage===4)return [goal('Build two guest villas',r.villas,2),goal('Provide two pools',r.pools,2),goal('Create eight landscaped lots',landscape,8),goal('Reach daily income',daily,1800,'$'),goal('Guest satisfaction in daily survey',satisfaction,80,'%')];
  return [goal('Build three guest villas',r.villas,3),goal('Create twelve landscaped lots',landscape,12),goal('Reach daily income',daily,2500,'$'),goal('Guest satisfaction in daily survey',satisfaction,90,'%')];
 }
 function checkResortGoal(announce=true){let before=resortStage,wasDone=stageFinished;while(resortStage<5&&stageGoals().every(g=>g.done))resortStage++;if(resortStage===5&&stageGoals().every(g=>g.done))stageFinished=true;

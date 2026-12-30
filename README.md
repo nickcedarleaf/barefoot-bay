@@ -82,4 +82,7 @@ Save data is local to the browser and origin. Import a portable save to move bet
 ## Version 2.5.4
 - Remove a walkway from its Explore popup at no cost. The path, rotation, shape and attached lighting are removed, the lot remains cleared, and the popup immediately switches to the empty lot's build and landscape commands. Undo restores the previous walkway and lights.
 
-Current version: 2.5.4.
+## Version 2.5.5
+- Lower the Stage 4 → Stage 5 guest-satisfaction goal from 85% to 80% for development/testing. Other goals and the final 90% Island Paradise completion target are unchanged.
+
+Current version: 2.5.5.
